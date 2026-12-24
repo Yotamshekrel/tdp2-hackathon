@@ -2,7 +2,7 @@ import { readJoinCode } from '../joinCode'
 import type { AdminState, Lookup, Role, Scores, StaffKind, TeamOption, VoterState } from './types'
 
 const API_URL = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '')
-const API_KEY = import.meta.env.VITE_API_KEY
+const API_TOKEN = import.meta.env.VITE_API_TOKEN
 const REQUEST_TIMEOUT_MS = 12_000
 
 interface Envelope<T> { ok: boolean; data: T; error: string | null }
@@ -21,7 +21,7 @@ async function call<T>(name: string, args: Record<string, unknown> = {}): Promis
   try {
     response = await fetch(`${API_URL}/rpc/hack_${name}`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', ...(API_KEY ? { apikey: API_KEY } : {}) },
+      headers: { 'content-type': 'application/json', ...(API_TOKEN ? { authorization: `Bearer ${API_TOKEN}` } : {}) },
       body: JSON.stringify(args),
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     })
