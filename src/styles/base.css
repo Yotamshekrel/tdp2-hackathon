@@ -1,0 +1,72 @@
+:root {
+  --blue: #009fdb;
+  --cream: #e7e6de;
+  --ink: #1d2329;
+  --deep: #14171b;
+  --title: 'Noto Sans Hebrew Variable', 'Arial Narrow', Arial, sans-serif;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Open Sans Variable', Arial, sans-serif; font-size: 1rem; line-height: 1.5; background: var(--ink); -webkit-text-size-adjust: 100%; }
+h1, h2, p, ul, ol { margin: 0; }
+h1, h2 { text-wrap: balance; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: default; opacity: 0.45; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* One main background per screen, as in design-language.md */
+.page { min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); color: var(--fg);
+  padding: env(safe-area-inset-top) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+.page-blue { --bg: var(--blue); --fg: var(--deep); --line: #0b6e94; --logo: var(--deep); }
+.page-ink { --bg: var(--ink); --fg: var(--cream); --line: #5b6167; --logo: var(--blue); }
+.page-cream { --bg: var(--cream); --fg: var(--ink); --line: #a9aaa5; --logo: var(--blue); }
+
+.header { display: flex; align-items: center; gap: 16px; min-height: 64px; }
+.logo { height: 28px; width: auto; color: var(--logo); margin-inline-end: auto; flex: none; }
+.header-who { font-size: 0.875rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.display, .title, .subtitle, .team-name { font-family: var(--title); font-weight: 800; font-stretch: 75%; line-height: 1.1; text-transform: uppercase; overflow-wrap: anywhere; }
+.display { font-size: clamp(2.75rem, 13vw, 4.5rem); }
+.title { font-size: clamp(2rem, 9vw, 3rem); }
+.subtitle { font-size: 1.5rem; }
+.lead { font-size: 1.125rem; max-width: 60ch; }
+.label { font-size: 0.875rem; font-weight: 700; }
+
+.stack { display: grid; gap: 24px; }
+.stack-tight { display: grid; gap: 10px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { font-weight: 700; padding: 0; margin-bottom: 10px; }
+
+.button { min-height: 48px; padding: 10px 22px; border: 2px solid transparent; border-radius: 12px; font-weight: 700; background: none; }
+.button-dark { background: var(--deep); color: var(--cream); }
+.button-blue { background: var(--blue); color: var(--deep); }
+.button-outline, .button-line { border-color: currentColor; }
+.button-wide { width: 100%; min-height: 60px; font-size: 1.125rem; }
+.button:active:not(:disabled) { transform: scale(0.98); }
+.link { min-height: 44px; padding: 0 4px; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; font-weight: 600; white-space: nowrap; justify-self: start; }
+
+.field { display: grid; gap: 6px; }
+.field > span { font-weight: 700; }
+input:not([type='radio']), select { width: 100%; min-height: 48px; padding: 8px 14px; border: 2px solid var(--fg); border-radius: 12px; background: transparent; font-size: 1rem; }
+.page-blue .field input { min-height: 60px; font-size: 1.25rem; }
+::placeholder { color: inherit; opacity: 0.65; }
+.form-error { min-height: 1.5em; font-weight: 700; }
+
+.notice { padding: 10px 16px; border-radius: 12px; border: 2px solid currentColor; font-weight: 600; margin-bottom: 12px; }
+.notice-good { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+.notice-error { background: var(--deep); color: var(--cream); border-color: var(--deep); }
+
+.dialog { width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; border: 0; border-radius: var(--radius); padding: 28px; background: var(--cream); color: var(--ink); --fg: var(--ink); }
+.dialog::backdrop { background: rgb(20 23 27 / 0.7); }
+.dialog h2 { font-family: var(--title); font-weight: 800; font-stretch: 75%; font-size: 1.75rem; line-height: 1.1; margin-bottom: 12px; }
+.dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
+
+/* Names keep their own direction, but line up with the page around them. */
+html[dir='rtl'] [dir='auto']:not(input) { text-align: right; justify-self: start; }
+html[dir='ltr'] [dir='auto']:not(input) { text-align: left; justify-self: start; }
+h2:focus { outline: none; }
