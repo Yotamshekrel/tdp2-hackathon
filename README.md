@@ -34,8 +34,10 @@ The browser can only call the `hack_*` functions. The tables are private, and on
 
 ## Set up the hosted database
 
-Any Postgres with a PostgREST-compatible API works, such as Neon with the Data API on, or Supabase.
+The live app uses a Neon project (`tdp2-hackathon`, Frankfurt, database `judging`) with the Data API on.
 
-1. Run `db/001` to `db/005` in order. Run `005_grants.sql` last, after the API role exists.
+1. Turn on the Data API with external authentication: JWKS URL `<site>/jwks.json`, audience `tdp2-judging`, schema `public`, no default grants. This creates the `anonymous` role. Then run `db/001` to `db/005` in order and refresh the schema cache.
 2. Run `db/seed.local.sql` by hand: the admins, `judging.set_admin_password(...)` and `judging.set_join_code(...)`. Never commit it.
-3. In the GitHub repository, set the Actions variable `VITE_API_URL` (and `VITE_API_KEY` for Supabase) and run the Deploy workflow again.
+3. In the GitHub repository, set the Actions variable `VITE_API_URL` and `VITE_API_TOKEN`, and run the Deploy workflow again.
+
+The token is public and only lets the browser call the `hack_*` functions. It expires on 1 April 2027. Its private key was thrown away, so a new token also needs a new `public/jwks.json`.

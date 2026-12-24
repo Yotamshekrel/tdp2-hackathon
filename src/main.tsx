@@ -10,6 +10,8 @@ import './styles/voter.css'
 import './styles/admin.css'
 
 rememberJoinCode()
+// Pasting the full link into a tab that already shows the app does not reload the page.
+window.addEventListener('hashchange', rememberJoinCode)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
