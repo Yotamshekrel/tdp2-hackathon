@@ -47,15 +47,6 @@ describe('sign in', () => {
     await api.call('admin_approve_judge', { p_token: admin, p_attuid: 'jj222j' })
     await api.rate(token, teams[0], 5)
   })
-  test('needs the code from the link to register, but not to come back', async () => {
-    await api.register('vv111v', 'viewer')
-    await db.exec("select judging.set_join_code('abcDEF123456')")
-    const args = { p_attuid: 'vv222v', p_name: 'New Person', p_role: 'viewer' }
-    expect(await api.raw('register', args)).toMatchObject({ ok: false, error: 'invalid_code' })
-    expect(await api.raw('register', { ...args, p_code: 'wrong' })).toMatchObject({ ok: false, error: 'invalid_code' })
-    expect(await api.raw('register', { ...args, p_code: 'abcDEF123456' })).toMatchObject({ ok: true })
-    expect(await api.raw('login', { p_attuid: 'vv111v' })).toMatchObject({ ok: true })
-  })
   test('ends the session on logout', async () => {
     const token = await api.register('vv111v', 'viewer')
     await api.call('logout', { p_token: token })

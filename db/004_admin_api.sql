@@ -38,7 +38,6 @@ begin
   return ok(jsonb_build_object(
     'me', v_admin,
     'judgeWeight', v_settings.judge_weight,
-    'joinCode', v_settings.join_code,
     'activeJudges', active_judges(),
     'votingClosed', v_settings.voting_closed,
     'currentTeamId', v_settings.current_team_id,

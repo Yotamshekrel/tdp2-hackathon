@@ -42,12 +42,6 @@ begin
   delete from sessions where as_admin; -- a new password signs everyone out
 end $$;
 
-create function judging.set_join_code(p_code text) returns void language plpgsql as $$
-begin
-  if coalesce(p_code, '') !~ '^[A-Za-z0-9]{12,64}$' then perform judging.fail('weak_code'); end if;
-  update judging.settings set join_code = p_code;
-end $$;
-
 create function judging.hash_token(p_token text) returns bytea language sql immutable as $$
   select sha256(convert_to(coalesce(p_token, ''), 'UTF8'))
 $$;

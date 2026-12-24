@@ -1,4 +1,3 @@
-import { readJoinCode } from '../joinCode'
 import type { AdminState, Lookup, Role, Scores, StaffKind, TeamOption, VoterState } from './types'
 
 const API_URL = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '')
@@ -43,7 +42,7 @@ export const publicApi = {
   adminLogin: (attuid: string, password: string) =>
     call<Token>('admin_login', { p_attuid: attuid, p_password: password }),
   register: (attuid: string, name: string, role: Role, teamId: number | null) =>
-    call<Token>('register', { p_attuid: attuid, p_name: name, p_role: role, p_team_id: teamId, p_code: readJoinCode() }),
+    call<Token>('register', { p_attuid: attuid, p_name: name, p_role: role, p_team_id: teamId }),
   logout: (token: string) => call('logout', { p_token: token }),
 }
 

@@ -16,8 +16,7 @@ create table judging.settings (
   current_team_id int references judging.teams (id) on delete set null,
   voting_closed boolean not null default false,
   round int not null default 1, -- goes up on reset, so phones drop unsent ratings from a rehearsal
-  admin_password_hash text,
-  join_code text -- part of the link people get; without it nobody new can register (null = not required)
+  admin_password_hash text
 );
 insert into judging.settings default values;
 

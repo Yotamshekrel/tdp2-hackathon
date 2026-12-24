@@ -38,7 +38,6 @@ export interface LogEntry { id: number; at: string; actor: string; action: strin
 export interface AdminState {
   me: string
   judgeWeight: number
-  joinCode: string | null
   activeJudges: number
   votingClosed: boolean
   currentTeamId: number | null

@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { useI18n } from '../i18n/I18n'
 import { Dialog } from '../ui/Dialog'
-import { joinLink } from '../joinCode'
 import type { TabProps } from './AdminApp'
 
 const FULL_SHARE = 100
@@ -14,7 +13,7 @@ export function SettingsTab({ state, api, busy, act }: TabProps) {
     <>
       {/* The key reloads the field when another admin saves a new weight. */}
       <WeightForm key={state.judgeWeight} state={state} api={api} busy={busy} act={act} />
-      <JoinLink code={state.joinCode} />
+      <JoinLink />
       <section>
         <h2 className="subtitle">{text.reset}</h2>
         <p>{text.resetHint}</p>
@@ -66,11 +65,11 @@ function WeightForm({ state, api, busy, act }: Pick<TabProps, 'state' | 'api' | 
   )
 }
 
-function JoinLink({ code }: { code: string | null }) {
+function JoinLink() {
   const { t } = useI18n()
   const text = t.admin.settings
   const [isCopied, setIsCopied] = useState(false)
-  const link = joinLink(code)
+  const link = `${location.origin}${location.pathname}`
   const copy = () => navigator.clipboard.writeText(link).then(() => setIsCopied(true), (error) => console.warn('Copy failed', error))
   return (
     <section>

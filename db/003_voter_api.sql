@@ -33,7 +33,7 @@ begin
 exception when sqlstate 'JX001' then return err(sqlerrm);
 end $$;
 
-create function public.hack_register(p_attuid text, p_name text, p_role text, p_team_id int default null, p_code text default null)
+create function public.hack_register(p_attuid text, p_name text, p_role text, p_team_id int default null)
 returns jsonb language plpgsql security definer
 set search_path = judging, extensions, public, pg_temp as $$
 declare
@@ -46,7 +46,6 @@ begin
   v_name := clean_name(p_name);
   v_listed_judge := is_staff(v_attuid, 'judge');
   v_role := case when v_listed_judge then 'judge' else p_role end;
-  if (select join_code is not null and join_code is distinct from p_code from settings) then perform fail('invalid_code'); end if;
   if v_role is null or v_role not in ('judge', 'participant', 'viewer') then perform fail('invalid_role'); end if;
   if v_role = 'participant' and not exists (select 1 from teams where id = p_team_id) then
     perform fail('team_required');
